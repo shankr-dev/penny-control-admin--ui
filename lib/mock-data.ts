@@ -1,0 +1,105 @@
+import { User, Role } from "./types";
+
+export const mockUsers: User[] = [
+    {
+        id: "1",
+        name: "John Doe",
+        email: "john.doe@example.com",
+        role: "admin",
+        status: "active",
+        createdAt: new Date("2024-01-15"),
+    },
+    {
+        id: "2",
+        name: "Jane Smith",
+        email: "jane.smith@example.com",
+        role: "manager",
+        status: "active",
+        createdAt: new Date("2024-02-20"),
+    },
+    {
+        id: "3",
+        name: "Mike Johnson",
+        email: "mike.johnson@example.com",
+        role: "user",
+        status: "active",
+        createdAt: new Date("2024-03-10"),
+    },
+    {
+        id: "4",
+        name: "Sarah Williams",
+        email: "sarah.williams@example.com",
+        role: "manager",
+        status: "inactive",
+        createdAt: new Date("2024-01-25"),
+    },
+    {
+        id: "5",
+        name: "Tom Brown",
+        email: "tom.brown@example.com",
+        role: "user",
+        status: "pending",
+        createdAt: new Date("2024-04-05"),
+    },
+    {
+        id: "6",
+        name: "Emily Davis",
+        email: "emily.davis@example.com",
+        role: "viewer",
+        status: "active",
+        createdAt: new Date("2024-02-15"),
+    },
+    {
+        id: "7",
+        name: "David Wilson",
+        email: "david.wilson@example.com",
+        role: "admin",
+        status: "active",
+        createdAt: new Date("2024-01-10"),
+    },
+    {
+        id: "8",
+        name: "Lisa Anderson",
+        email: "lisa.anderson@example.com",
+        role: "user",
+        status: "inactive",
+        createdAt: new Date("2024-03-20"),
+    },
+];
+
+export const mockRoles: Role[] = [
+    {
+        id: "1",
+        name: "Admin",
+        description: "Full system access with all permissions",
+        userCount: 2,
+        permissions: [
+            "read",
+            "write",
+            "delete",
+            "manage_users",
+            "manage_roles",
+        ],
+    },
+    {
+        id: "2",
+        name: "Manager",
+        description: "Can manage users and view reports",
+        userCount: 2,
+        permissions: ["read", "write", "manage_users"],
+    },
+    {
+        id: "3",
+        name: "User",
+        description: "Standard user with basic permissions",
+        userCount: 3,
+        permissions: ["read", "write"],
+    },
+    {
+        id: "4",
+        name: "Viewer",
+        description: "Read-only access to the system",
+        userCount: 1,
+        permissions: ["read"],
+    },
+];

@@ -1,36 +1,122 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Penny Control - Admin Dashboard
+
+A premium, modern, and fully responsive User Management Admin Dashboard built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui components.
+
+## Features
+
+- ✨ **Premium Design** - Consistent SaaS-style design inspired by Vercel, Linear, and Notion
+- 🎨 **Dark Mode** - Seamless light/dark theme switching with system preference support
+- 📱 **Fully Responsive** - Optimized for desktop, tablet, and mobile devices
+- 🔐 **User Management** - Complete CRUD operations for users with role-based access
+- 🛡️ **Role Management** - Flexible role creation with granular permissions
+- ⚙️ **Settings** - Account, security, and notification preferences
+- 📊 **Dashboard** - Real-time stats and activity monitoring
+- 🎯 **Modern UI** - Built with shadcn/ui components for consistency
+
+## Tech Stack
+
+- **Framework**: Next.js 15 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS 3
+- **UI Components**: shadcn/ui (Radix UI primitives)
+- **Icons**: Lucide React
+- **Fonts**: Inter (Google Fonts)
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies**:
+
+```bash
+npm install
+```
+
+2. **Run the development server**:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Open [http://localhost:3000](http://localhost:3000)** in your browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+penny-control-admin-ui/
+├── app/
+│   ├── layout.tsx          # Root layout with sidebar & header
+│   ├── page.tsx            # Dashboard page
+│   ├── users/              # User management
+│   │   └── page.tsx
+│   ├── roles/              # Role management
+│   │   └── page.tsx
+│   └── settings/           # Settings page
+│       └── page.tsx
+├── components/
+│   ├── ui/                 # shadcn/ui components
+│   ├── users/              # User-specific components
+│   ├── roles/              # Role-specific components
+│   ├── sidebar.tsx         # Navigation sidebar
+│   ├── header.tsx          # Top header bar
+│   └── theme-toggle.tsx    # Dark mode toggle
+├── lib/
+│   ├── utils.ts            # Utility functions
+│   ├── types.ts            # TypeScript types
+│   ├── mock-data.ts        # Mock data for demo
+│   └── theme-provider.tsx  # Theme context provider
+└── tailwind.config.ts      # Tailwind configuration
+```
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
+### Dashboard (`/`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Overview statistics cards
+- Recent activity feed
+- System metrics
+- Real-time data visualization
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Users (`/users`)
 
-## Deploy on Vercel
+- User table with search, filter, and pagination
+- Add/Edit/Delete user operations
+- Role assignment
+- Status management (Active/Inactive/Pending)
+- Responsive card view for mobile
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Roles (`/roles`)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Role management with permissions
+- Create/Edit/Delete roles
+- Permission assignment (Read, Write, Delete, Manage Users, Manage Roles)
+- User count tracking
+
+### Settings (`/settings`)
+
+- Account information management
+- Password change
+- Security settings (MFA, session timeout)
+- Notification preferences
+
+## Build
+
+```bash
+npm run build
+```
+
+## Customization
+
+### Theme Colors
+
+Edit `app/globals.css` to customize the color palette for light and dark modes.
+
+### Components
+
+All UI components are in `components/ui/` and can be customized using Tailwind classes.
+
+### Mock Data
+
+Replace `lib/mock-data.ts` with your API integration.
+
+## License
+
+MIT

@@ -1,26 +1,90 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@layer base {
+    :root {
+        /* Backgrounds - Ultra light, minimal gray */
+        --background: 0 0% 99%;
+        --foreground: 240 10% 15%;
+
+        /* Cards - Pure white, almost invisible elevation */
+        --card: 0 0% 100%;
+        --card-foreground: 240 10% 15%;
+
+        /* Popovers */
+        --popover: 0 0% 100%;
+        --popover-foreground: 240 10% 15%;
+
+        /* Primary - Softer, more muted blue */
+        --primary: 221 70% 55%;
+        --primary-foreground: 0 0% 100%;
+
+        /* Secondary - Very subtle gray */
+        --secondary: 240 5% 97%;
+        --secondary-foreground: 240 10% 15%;
+
+        /* Muted - Very subtle, lighter gray for secondary elements */
+        --muted: 240 5% 97%;
+        --muted-foreground: 240 4% 55%;
+
+        /* Accent - Ultra light hover state */
+        --accent: 240 5% 96%;
+        --accent-foreground: 240 10% 15%;
+
+        /* Destructive - Softer, muted red */
+        --destructive: 0 65% 55%;
+        --destructive-foreground: 0 0% 100%;
+
+        /* Borders - Almost invisible, super light */
+        --border: 240 6% 94%;
+        --input: 240 6% 94%;
+
+        /* Focus ring - softer */
+        --ring: 221 70% 55%;
+
+        /* Border radius - slightly more rounded */
+        --radius: 0.5rem;
+    }
+
+    .dark {
+        /* Dark mode - softer, less harsh */
+        --background: 224 71% 4%;
+        --foreground: 213 31% 91%;
+
+        --card: 224 71% 4%;
+        --card-foreground: 213 31% 91%;
+
+        --popover: 224 71% 4%;
+        --popover-foreground: 213 31% 91%;
+
+        --primary: 221 83% 58%;
+        --primary-foreground: 0 0% 100%;
+
+        --secondary: 222 47% 11%;
+        --secondary-foreground: 213 31% 91%;
+
+        --muted: 222 47% 11%;
+        --muted-foreground: 215 20% 65%;
+
+        --accent: 222 47% 11%;
+        --accent-foreground: 213 31% 91%;
+
+        --destructive: 0 63% 31%;
+        --destructive-foreground: 213 31% 91%;
+
+        --border: 222 47% 11%;
+        --input: 222 47% 11%;
+
+        --ring: 221 83% 58%;
+    }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background font-sans text-foreground antialiased;
+    }
 }
